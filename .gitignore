@@ -1,0 +1,32 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Text Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary & Log Files
+*.log
+error_log
+access_log
+temp/
+tmp/
+
+# Dokumen & Laporan Lokal
+laporan-analisis/
+
+# Uploads directory (keep sample and .gitkeep)
+assets/uploads/products/*
+!assets/uploads/products/.gitkeep
+!assets/uploads/products/20261030_105128_cdf4bb36b9e6.jpg
+
+assets/uploads/services/*
+!assets/uploads/services/.gitkeep
+
+assets/uploads/references/*
+!assets/uploads/references/.gitkeep
+
