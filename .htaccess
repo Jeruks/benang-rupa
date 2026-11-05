@@ -26,3 +26,4 @@ AddDefaultCharset UTF-8
     # Cegah akses ke folder rahasia/sistem
     RewriteRule ^(\.git|laporan-analisis) - [F,L]
 </IfModule>
+

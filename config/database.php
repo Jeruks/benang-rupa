@@ -19,13 +19,13 @@ if ($isLocalEnv) {
     define('DB_PASS', '');
     define('DB_CHARSET', 'utf8mb4');
 } else {
-    // 2. Konfigurasi Database Hosting Online (InfinityFree / cPanel)
-    // Sesuaikan parameter di bawah ini dari menu "MySQL Databases" di vPanel InfinityFree Anda:
-    define('DB_HOST', getenv('DB_HOST') ?: 'sqlXXX.infinityfree.com'); // Contoh: sql105.infinityfree.com
+    // 2. Konfigurasi Database Hosting Online (Render Docker / Cloud MySQL)
+    // Default: Terhubung ke database internal container (otomatis terisi dari database.sql)
+    define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
     define('DB_PORT', getenv('DB_PORT') ?: '3306');
-    define('DB_NAME', getenv('DB_NAME') ?: 'if0_xxxxxxx_umkm_jahit');  // Nama database lengkap dari vPanel
-    define('DB_USER', getenv('DB_USER') ?: 'if0_xxxxxxx');             // Username MySQL dari vPanel
-    define('DB_PASS', getenv('DB_PASS') ?: 'PASSWORD_VPANEL_ANDA');    // Password akun vPanel
+    define('DB_NAME', getenv('DB_NAME') ?: 'umkm_jahit');
+    define('DB_USER', getenv('DB_USER') ?: 'root');
+    define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
     define('DB_CHARSET', 'utf8mb4');
 }
 
