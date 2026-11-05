@@ -13,7 +13,20 @@ if (session_status() === PHP_SESSION_NONE) {
 define('APP_NAME', 'Benang Rupa');
 define('APP_TAGLINE', 'Pakaian & Jahit');
 define('APP_CITY', 'Magelang');
-define('BASE_URL', 'http://localhost/benang-rupa');
+
+// Deteksi Otomatis Base URL (Lokal Laragon vs Hosting Online)
+$httpHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$isLocalEnv = in_array($httpHost, ['localhost', '127.0.0.1', '::1'])
+    || str_ends_with($httpHost, '.test')
+    || str_ends_with($httpHost, '.local');
+
+if ($isLocalEnv) {
+    define('BASE_URL', 'http://localhost/benang-rupa');
+} else {
+    // Pada InfinityFree / hosting, aplikasi umumnya berada langsung di root domain
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+    define('BASE_URL', rtrim($protocol . $httpHost, '/'));
+}
 
 // Nomor WhatsApp Admin UMKM (format internasional tanpa tanda +, contoh 628xxxxxxxx)
 define('ADMIN_WHATSAPP', '628895639221');

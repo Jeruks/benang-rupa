@@ -1,0 +1,28 @@
+# ===================================================
+# Konfigurasi Apache .htaccess - Benang Rupa
+# ===================================================
+
+# 1. Nonaktifkan penjelajahan direktori (Directory Browsing)
+Options -Indexes
+
+# 2. Blokir akses langsung ke file sensitif dari browser
+<FilesMatch "^(database\.sql|\.gitignore|\.git|\.env|composer\.json|database_seed\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. Pengaturan Charset UTF-8 Default
+AddDefaultCharset UTF-8
+
+# 4. Aktifkan mod_rewrite jika tersedia
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Cegah akses ke folder rahasia/sistem
+    RewriteRule ^(\.git|laporan-analisis) - [F,L]
+</IfModule>
