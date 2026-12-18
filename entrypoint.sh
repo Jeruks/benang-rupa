@@ -37,3 +37,4 @@ fi
 
 echo "===> Menjalankan Apache Web Server pada port ${PORT}..."
 exec apache2-foreground
+

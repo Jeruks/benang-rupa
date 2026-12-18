@@ -14,19 +14,21 @@ define('APP_NAME', 'Benang Rupa');
 define('APP_TAGLINE', 'Pakaian & Jahit');
 define('APP_CITY', 'Magelang');
 
-// Deteksi Otomatis Base URL (Lokal Laragon vs Hosting Online)
-$httpHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$isLocalEnv = in_array($httpHost, ['localhost', '127.0.0.1', '::1'])
-    || str_ends_with($httpHost, '.test')
-    || str_ends_with($httpHost, '.local');
+// Deteksi Otomatis Base URL Cerdas (Lokal Laragon, Tunnel Cloudflare/Ngrok, maupun Hosting)
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+    ? 'https://' : 'http://';
 
-if ($isLocalEnv) {
-    define('BASE_URL', 'http://localhost/benang-rupa');
-} else {
-    // Pada InfinityFree / hosting, aplikasi umumnya berada langsung di root domain
-    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-    define('BASE_URL', rtrim($protocol . $httpHost, '/'));
+$httpHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+
+// Deteksi folder subdirektori (misal: /benang-rupa)
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+if (str_contains($scriptDir, '/admin')) {
+    $scriptDir = substr($scriptDir, 0, strpos($scriptDir, '/admin'));
 }
+$scriptDir = rtrim($scriptDir, '/');
+
+define('BASE_URL', rtrim($protocol . $httpHost . $scriptDir, '/'));
 
 // Nomor WhatsApp Admin UMKM (format internasional tanpa tanda +, contoh 628xxxxxxxx)
 define('ADMIN_WHATSAPP', '628895639221');

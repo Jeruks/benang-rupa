@@ -1,0 +1,14 @@
+# ===================================================
+# Root Redirect to public/ - Benang Rupa (MVC Version)
+# ===================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pastikan request ke /versi-mvc/ atau /versi-mvc/... diteruskan ke /public/
+    # tanpa looping ketika sudah berada di /public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

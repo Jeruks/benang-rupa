@@ -1,0 +1,17 @@
+# ===================================================
+# Front Controller Rewrite - Benang Rupa (MVC Version)
+# ===================================================
+
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jika file atau folder fisik ada di dalam public/ (misal assets/), sajikan langsung
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Teruskan seluruh route aplikasi ke Front Controller (index.php)
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
